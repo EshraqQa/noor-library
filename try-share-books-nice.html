@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Your Books</title>
+    <link rel="stylesheet" href="styles-download.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .book-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .book-item img {
+            width: 100px;
+            height: 100px;
+            margin-right: 20px;
+        }
+
+        .book-details {
+            flex-grow: 1;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .info-message {
+            color: blue;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+
+        .add-book-form {
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Share your books</h1>
+
+    <button id="showAddBookForm">+</button>
+
+    <div id="addBookForm" class="add-book-form hidden">
+        <input id="bookName" type="text" placeholder="Enter Book Name">
+        <input id="bookFile" type="file">
+        <button id="addBook">Add Book</button>
+    </div>
+
+    <div id="booksContainer"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const booksContainer = document.getElementById("booksContainer");
+            const showAddBookFormButton = document.getElementById("showAddBookForm");
+            const addBookForm = document.getElementById("addBookForm");
+            const bookNameInput = document.getElementById("bookName");
+            const bookFileInput = document.getElementById("bookFile");
+            const addBookButton = document.getElementById("addBook");
+
+            const books = [];
+
+            showAddBookFormButton.addEventListener("click", () => {
+                addBookForm.classList.toggle("hidden");
+            });
+
+            addBookButton.addEventListener("click", () => {
+                const bookName = bookNameInput.value.trim();
+                const bookFile = bookFileInput.files[0];
+
+                if (!bookName || !bookFile) {
+                    alert("Please provide both book name and file.");
+                    return;
+                }
+
+                const book = {
+                    id: Date.now(),
+                    name: bookName,
+                    fileName: bookFile.name,
+                    fileSize: (bookFile.size / 1024).toFixed(2) + " KB",
+                };
+
+                books.push(book);
+                renderBooks();
+
+                bookNameInput.value = "";
+                bookFileInput.value = "";
+                addBookForm.classList.add("hidden");
+            });
+
+            function renderBooks() {
+                booksContainer.innerHTML = "";
+
+                books.forEach((book) => {
+                    const bookItem = document.createElement("div");
+                    bookItem.className = "book-item";
+
+                    bookItem.innerHTML = `
+                        <img src="img/share.jpg" alt="Book Cover">
+                        <div class="book-details">
+                            <h3>${book.name}</h3>
+                            <div class="buttons">
+                                <button class="info-btn">Info</button>
+                                <button class="edit-btn">Edit</button>
+                                <button class="delete-btn">Delete</button>
+                            </div>
+                            <p class="info-message hidden"></p>
+                        </div>
+                    `;
+
+                    const infoButton = bookItem.querySelector(".info-btn");
+                    const editButton = bookItem.querySelector(".edit-btn");
+                    const deleteButton = bookItem.querySelector(".delete-btn");
+                    const infoMessage = bookItem.querySelector(".info-message");
+
+                    infoButton.addEventListener("click", () => {
+                        infoMessage.textContent = `Book Name: ${book.name}, File Name: ${book.fileName}, File Size: ${book.fileSize}`;
+                        infoMessage.classList.remove("hidden");
+                    });
+
+                    editButton.addEventListener("click", () => {
+                        const newName = prompt("Enter new book name:", book.name);
+                        if (newName) {
+                            book.name = newName;
+                            renderBooks();
+                        }
+                    });
+
+                    deleteButton.addEventListener("click", () => {
+                        const index = books.indexOf(book);
+                        books.splice(index, 1);
+                        renderBooks();
+                        window.location.href = "download-books.html";
+                    });
+
+                    booksContainer.appendChild(bookItem);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: #f4f4f9;
+}
+.navbar {
+  padding: 10px;
+  color: #fff;
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+.container {
+  margin-top: 20px;
+}
+.project-item {
+  background: #fff;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.project-item h3 {
+  margin: 0 0 10px;
+}
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+.button-group button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.info-btn {
+  background: #3498db;
+  color: #fff;
+}
+.edit-btn {
+  background: #f1c40f;
+  color: #fff;
+}
+.delete-btn {
+  background: #e74c3c;
+  color: #fff;
+}
+
+
+
+/* جعل الحقول والأزرار تأخذ العرض الكامل على الشاشات الصغيرة */
+input, button, .project-item {
+  width: 100%;
+  max-width: 100%;
+  margin: 5px 0;
+}
+
+/* توزيع الأزرار بجانب بعضها على الشاشات الكبيرة */
+@media (min-width: 768px) {
+  .button-group {
+      display: flex;
+      gap: 10px;
+  }
+  .button-group button {
+      flex: 1; /* جميع الأزرار بنفس الحجم */
+  }
+}
+
+/* تحسين الحاوية لتناسب الشاشات الصغيرة */
+  
+.book-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #fff;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.book-image {
+  max-width: 120px;
+  max-height: 150px;
+  border-radius: 10px;
+  margin-right: 20px;
+}
+
+.book-details {
+  flex-grow: 1;
+}
+
+.button-group {
+  display: flex;
+  gap: 5px; /* تقليل المسافة بين الأزرار */
+}
+
+button {
+  min-width: 40px; /* تصغير العرض */
+  padding: 5px 10px; /* تصغير حجم الأزرار */
+  font-size: 14px; /* تقليل حجم النص */
+}
+
+.alert {
+  font-size: 0.9rem;
+  padding: 10px 15px;
+  text-align: left;
+}
